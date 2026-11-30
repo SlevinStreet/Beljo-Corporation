@@ -626,20 +626,18 @@
     });
 
     document.getElementById("clerk-login-link")?.addEventListener("click", async event => {
-      event.preventEvent ? event.preventEvent() : event.preventDefault();
+      event.preventDefault();
 
       const uploadUrl = "https://beljocorplbr.com/upload.html";
 
       try {
+        for (let attempt = 0; attempt < 50 && !window.Clerk; attempt++) {
+          await new Promise(resolve => window.setTimeout(resolve, 100));
+        }
+
         if (!window.Clerk) {
-          await new Promise(resolve => {
-            const interval = window.setInterval(() => {
-              if (window.Clerk) {
-                window.clearInterval(interval);
-                resolve();
-              }
-            }, 100);
-          });
+          console.error("Clerk could not load.");
+          return;
         }
 
         await window.Clerk.load();
@@ -649,9 +647,18 @@
           return;
         }
 
-        window.Clerk.openSignIn({
-          forceRedirectUrl: uploadUrl
-        });
+        if (typeof window.Clerk.redirectToSignIn === "function") {
+          window.Clerk.redirectToSignIn({ redirectUrl: uploadUrl });
+        } else if (typeof window.Clerk.openSignIn === "function") {
+          window.Clerk.openSignIn({
+            forceRedirectUrl: uploadUrl,
+            signUpForceRedirectUrl: uploadUrl
+          });
+        } else {
+          window.location.assign(
+            `https://beljocorplbr.com/sign-in?redirect_url=${encodeURIComponent(uploadUrl)}`
+          );
+        }
       } catch (error) {
         console.error("Clerk sign-in failed:", error);
       }
@@ -660,12 +667,20 @@
 
   <!-- Clerk authentication -->
   <script
-  defer
-  crossorigin="anonymous"
-  data-clerk-publishable-key="pk_live_Y2xlcmsuYmVsam9jb3JwbGJyLmNvbSQ"
-  src="https://clerk.beljocorplbr.com/npm/@clerk/clerk-js@6/dist/clerk.browser.js"
-  type="text/javascript">
-</script>
+    defer
+    crossorigin="anonymous"
+    data-clerk-publishable-key="pk_live_Y2xlcmsuYmVsam9jb3JwbGJyLmNvbSQ"
+    src="https://clerk.beljocorplbr.com/npm/@clerk/ui@latest/dist/ui.browser.js"
+    type="text/javascript">
+  </script>
+
+  <script
+    defer
+    crossorigin="anonymous"
+    data-clerk-publishable-key="pk_live_Y2xlcmsuYmVsam9jb3JwbGJyLmNvbSQ"
+    src="https://clerk.beljocorplbr.com/npm/@clerk/clerk-js@6/dist/clerk.browser.js"
+    type="text/javascript">
+  </script>
 </body>
 
 </html>

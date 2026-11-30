@@ -366,12 +366,20 @@
   </div>
 
   <script
-  defer
-  crossorigin="anonymous"
-  data-clerk-publishable-key="pk_live_Y2xlcmsuYmVsam9jb3JwbGJyLmNvbSQ"
-  src="https://clerk.beljocorplbr.com/npm/@clerk/clerk-js@6/dist/clerk.browser.js"
-  type="text/javascript">
-</script>
+    defer
+    crossorigin="anonymous"
+    data-clerk-publishable-key="pk_live_Y2xlcmsuYmVsam9jb3JwbGJyLmNvbSQ"
+    src="https://clerk.beljocorplbr.com/npm/@clerk/ui@latest/dist/ui.browser.js"
+    type="text/javascript">
+  </script>
+
+  <script
+    defer
+    crossorigin="anonymous"
+    data-clerk-publishable-key="pk_live_Y2xlcmsuYmVsam9jb3JwbGJyLmNvbSQ"
+    src="https://clerk.beljocorplbr.com/npm/@clerk/clerk-js@6/dist/clerk.browser.js"
+    type="text/javascript">
+  </script>
 
   <script>
     async function enforceClerkSession() {
@@ -721,4 +729,12 @@
         await window.Clerk.signOut();
 
         window.location.replace("https://beljocorplbr.com/projects.html");
-      } catch
+      } catch (error) {
+        console.error("Sign out failed:", error);
+      }
+    }
+
+    document.getElementById("clerk-signout-button")?.addEventListener("click", signOutAdmin);
+  </script>
+</body>
+</html>
