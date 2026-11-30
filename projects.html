@@ -106,7 +106,7 @@
           </li>
           <li><a href="contact.html">Contact</a></li>
           <li>
-            <a href="https://sweeping-shrimp-7230.accounts.dev/sign-in"
+            <a href="#"
                id="clerk-login-link">Login</a>
           </li>
         </ul>
@@ -625,26 +625,41 @@
       });
     });
 
-    document.getElementById("clerk-login-link")?.addEventListener("click", event => {
-      event.preventDefault();
+    document.getElementById("clerk-login-link")?.addEventListener("click", async event => {
+      event.preventEvent ? event.preventEvent() : event.preventDefault();
 
-      const uploadUrl = new URL("upload.html", window.location.href).href;
-      const signInUrl = "https://sweeping-shrimp-7230.accounts.dev/sign-in";
+      const uploadUrl = "https://beljocorplbr.com/upload.html";
 
-      window.location.href =
-        `${signInUrl}?redirect_url=${encodeURIComponent(uploadUrl)}`;
+      try {
+        if (!window.Clerk) {
+          await new Promise(resolve => {
+            const interval = window.setInterval(() => {
+              if (window.Clerk) {
+                window.clearInterval(interval);
+                resolve();
+              }
+            }, 100);
+          });
+        }
+
+        await window.Clerk.load();
+
+        if (window.Clerk.user) {
+          window.location.replace(uploadUrl);
+          return;
+        }
+
+        window.Clerk.openSignIn({
+          forceRedirectUrl: uploadUrl
+        });
+      } catch (error) {
+        console.error("Clerk sign-in failed:", error);
+      }
     });
   </script>
 
   <!-- Clerk authentication -->
   <script
-  defer
-  crossorigin="anonymous"
-  src="https://clerk.beljocorplbr.com/npm/@clerk/ui@1/dist/ui.browser.js"
-  type="text/javascript">
-</script>
-
-<script
   defer
   crossorigin="anonymous"
   data-clerk-publishable-key="pk_live_Y2xlcmsuYmVsam9jb3JwbGJyLmNvbSQ"

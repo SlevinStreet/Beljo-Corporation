@@ -375,19 +375,35 @@
 
   <script>
     async function enforceClerkSession() {
-      if (!window.Clerk) {
-        window.location.replace("projects.html");
-        return;
+      try {
+        await new Promise((resolve, reject) => {
+          const startedAt = Date.now();
+
+          const waitForClerk = () => {
+            if (window.Clerk) {
+              resolve();
+            } else if (Date.now() - startedAt >= 3000) {
+              reject(new Error("Clerk failed to load"));
+            } else {
+              window.setTimeout(waitForClerk, 100);
+            }
+          };
+
+          waitForClerk();
+        });
+
+        await window.Clerk.load();
+
+        if (!window.Clerk.user) {
+          window.location.replace("https://beljocorplbr.com/projects.html");
+          return;
+        }
+
+        document.body.style.display = "";
+      } catch (error) {
+        console.error("Clerk session check failed:", error);
+        window.location.replace("https://beljocorplbr.com/projects.html");
       }
-
-      await window.Clerk.load();
-
-      if (!window.Clerk.user) {
-        window.location.replace("projects.html");
-        return;
-      }
-
-      document.body.style.display = "";
     }
 
     enforceClerkSession();
@@ -435,18 +451,36 @@
     let projectsCache = [];
 
     async function requireClerkAdmin() {
-      if (!window.Clerk) {
-        window.location.replace("projects.html");
+      try {
+        await new Promise((resolve, reject) => {
+          const startedAt = Date.now();
+
+          const waitForClerk = () => {
+            if (window.Clerk) {
+              resolve();
+            } else if (Date.now() - startedAt >= 3000) {
+              reject(new Error("Clerk failed to load"));
+            } else {
+              window.setTimeout(waitForClerk, 100);
+            }
+          };
+
+          waitForClerk();
+        });
+
+        await window.Clerk.load();
+
+        if (!window.Clerk.user) {
+          window.location.replace("https://beljocorplbr.com/projects.html");
+          return false;
+        }
+
+        return true;
+      } catch (error) {
+        console.error("Clerk authentication check failed:", error);
+        window.location.replace("https://beljocorplbr.com/projects.html");
         return false;
       }
-
-      await window.Clerk.load();
-      if (!window.Clerk.user) {
-        window.location.replace("projects.html");
-        return false;
-      }
-
-      return true;
     }
 
     function escapeHtml(value) {
@@ -666,21 +700,25 @@
 
   <script>
     async function signOutAdmin() {
-      if (!window.Clerk) {
-        window.location.replace("projects.html");
-        return;
-      }
+      try {
+        await new Promise((resolve, reject) => {
+          const startedAt = Date.now();
 
-      await window.Clerk.load();
+          const waitForClerk = () => {
+            if (window.Clerk) {
+              resolve();
+            } else if (Date.now() - startedAt >= 3000) {
+              reject(new Error("Clerk failed to load"));
+            } else {
+              window.setTimeout(waitForClerk, 100);
+            }
+          };
 
-      await window.Clerk.signOut({
-        redirectUrl: new URL("projects.html", window.location.href).href
-      });
-    }
+          waitForClerk();
+        });
 
-    document
-      .getElementById("clerk-signout-button")
-      ?.addEventListener("click", signOutAdmin);
-  </script>
-</body>
-</html>
+        await window.Clerk.load();
+        await window.Clerk.signOut();
+
+        window.location.replace("https://beljocorplbr.com/projects.html");
+      } catch
