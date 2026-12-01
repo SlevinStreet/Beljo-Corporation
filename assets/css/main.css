@@ -2689,3 +2689,50 @@ section {
 .footer .footer-legal .credits a {
   color: var(--color-primary);
 }
+
+#projects.projects,
+#projects .portfolio-isotope {
+  height: auto !important;
+  min-height: 0 !important;
+  overflow: visible !important;
+}
+
+#projects.projects {
+  padding-bottom: 80px;
+}
+
+#projects .portfolio-container {
+  height: auto !important;
+  min-height: 0 !important;
+  overflow: visible !important;
+  clear: both;
+}
+
+#projects .portfolio-container::after {
+  content: "";
+  display: table;
+  clear: both;
+}
+
+.footer {
+  clear: both;
+  position: relative;
+  z-index: 1;
+}
+
+@media (max-width: 767.98px) {
+  #projects.projects {
+    height: auto !important;
+    min-height: 0 !important;
+    overflow: visible !important;
+    padding-bottom: 64px;
+  }
+
+  #projects .portfolio-container {
+    margin-bottom: 0;
+  }
+
+  #projects .portfolio-item {
+    float: none;
+  }
+}
