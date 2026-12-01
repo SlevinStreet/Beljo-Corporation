@@ -931,6 +931,32 @@ section {
   overflow: hidden;
 }
 
+.projects .portfolio-content video {
+  display: block;
+  width: 100%;
+  height: auto;
+  position: relative;
+  z-index: 2;
+  pointer-events: auto;
+  object-fit: cover;
+  cursor: pointer;
+}
+
+.projects .portfolio-content video::-webkit-media-controls-panel {
+  z-index: 10;
+  pointer-events: auto;
+}
+
+.projects .portfolio-content .portfolio-info {
+  pointer-events: none;
+  z-index: 3;
+}
+
+.projects .portfolio-content .portfolio-info .preview-link,
+.projects .portfolio-content .portfolio-info .details-link {
+  pointer-events: auto;
+}
+
 .projects .portfolio-content img {
   transition: 0.3s;
 }
